@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Travel Map Studio · 28s Timeline Reel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+          },
+          colors: {
+            map: {
+              bg: '#F7F4EE',
+              card: '#FFFFFF',
+              tonal: '#EFE9DD',
+              primary: '#1D5B57',
+              'primary-hover': '#164643',
+              'primary-soft': '#DCECE9',
+              accent: '#D1603D',
+              'accent-soft': '#FCE7DF',
+              ink: '#23201C',
+              muted: '#6B635B',
+              border: '#E4DDD0',
+            }
+          },
+          boxShadow: {
+            'card': '0 4px 20px rgba(35, 32, 28, 0.06), 0 1px 3px rgba(35, 32, 28, 0.04)',
+            'lift': '0 10px 28px rgba(29, 91, 87, 0.14), 0 2px 6px rgba(35, 32, 28, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+    .icon-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .map-grid-bg {
+      background-color: #F7F4EE;
+      background-image:
+        linear-gradient(rgba(247, 244, 238, 0.78), rgba(247, 244, 238, 0.78)),
+        url('https://img.magnific.com/free-vector/watercolor-background-with-travel-doodles_79603-1832.jpg?semt=ais_hybrid&w=740&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    @keyframes indeterminate {
+      0% { transform: translateX(-100%); width: 45%; }
+      50% { transform: translateX(60%); width: 55%; }
+      100% { transform: translateX(220%); width: 45%; }
+    }
+    .animate-indeterminate {
+      animation: indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .md-btn {
+      transition: transform 120ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+    .md-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col map-grid-bg text-map-ink">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-map-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-map-primary text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined icon-filled text-[22px]">explore</span>
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold tracking-tight leading-none">Travel Map Studio</h1>
+          <p class="text-[11px] text-map-muted mt-0.5">28-second animated Google Timeline reels</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
+          <span class="material-symbols-outlined icon-filled text-[15px] text-emerald-600">verified_user</span>
+          Zero Data Saved
+        </span>
+        <div id="healthChip" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-map-bg border border-map-border">
+          <span id="healthDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="healthText">Connecting…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Vintage Travel Map Hero Banner -->
+    <section class="relative rounded-[28px] overflow-hidden shadow-card border border-map-border min-h-[190px] sm:min-h-[210px] flex items-end">
+      <img
+        src="https://i.pinimg.com/736x/1c/7c/25/1c7c2595aca62e64cd7938388f1295e9.jpg"
+        alt="Vintage illustrated world travel map"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#1A2F2D]/90 via-[#1A2F2D]/70 to-[#1A2F2D]/35"></div>
+
+      <div class="relative z-10 w-full p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4 text-white">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-wider mb-3 border border-white/20">
+            <span class="material-symbols-outlined text-[14px]">route</span>
+            Your Year in Motion · 1080×1920 MP4
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">
+            Turn your Google Maps Timeline into a 28-second travel film
+          </h2>
+          <p class="text-sm text-white/85 mt-1.5">
+            Drop your <code class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-xs">Timeline.json</code>, pin your favorite stops, and watch your routes animate across NASA Blue Marble terrain.
+          </p>
+        </div>
+
+        <div class="shrink-0 flex flex-wrap gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-medium">
+            <span class="material-symbols-outlined text-[16px]">timer</span>
+            Fixed 28s Reel
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-medium">
+            <span class="material-symbols-outlined text-[16px]">bolt</span>
+            Multi-User Async
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Storage Privacy Promise Banner -->
+    <section class="rounded-2xl bg-emerald-50/90 border border-emerald-200/90 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <span class="material-symbols-outlined icon-filled text-[20px]">shield_lock</span>
+        </div>
+        <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
+          <strong>Your data is never saved:</strong> We don't store your location history or personal info. Your <code class="px-1 py-0.5 rounded bg-emerald-100 font-mono text-xs">Timeline.json</code> is <strong>deleted immediately</strong> as soon as your video finishes rendering, and rendered clips auto-expire shortly after.
+        </p>
+      </div>
+      <span class="shrink-0 self-start sm:self-center text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-emerald-800 border border-emerald-200">
+        100% Ephemeral
+      </span>
+    </section>
+
+    <!-- Two-Column Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Form + Export Guide -->
+      <div class="lg:col-span-5 space-y-6">
+
+        <!-- Render Form Card -->
+        <section class="bg-map-card rounded-[28px] p-6 sm:p-7 shadow-card border border-map-border">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-map-primary">Step 1 · Configure</span>
+              <h3 class="font-serif text-xl font-bold mt-0.5">Create Your 28s Map Reel</h3>
+            </div>
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-map-primary-soft text-map-primary">
+              <span class="material-symbols-outlined text-[15px]">schedule</span>
+              28 sec
+            </span>
+          </div>
+
+          <form id="renderForm" class="space-y-5">
+            <!-- File Dropzone -->
+            <div>
+              <label class="block text-sm font-medium mb-2 text-map-ink">Google Maps Timeline.json</label>
+              <div id="dropzone"
+                class="relative group cursor-pointer rounded-2xl border-2 border-dashed border-map-border bg-map-bg/70 hover:border-map-primary hover:bg-map-primary-soft/30 transition-colors p-5 text-center">
+                <input id="fileInput" type="file" accept=".json,application/json" class="hidden" />
+                <div id="dropEmpty" class="flex flex-col items-center gap-2">
+                  <div class="w-12 h-12 rounded-2xl bg-map-primary-soft text-map-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[26px]">add_location_alt</span>
+                  </div>
+                  <p class="text-sm font-medium">Drop <span class="text-map-primary font-semibold">Timeline.json</span> here or browse</p>
+                  <p class="text-xs text-map-muted">Deleted automatically right after render</p>
+                </div>
+                <div id="dropSelected" class="hidden items-center justify-between gap-3 text-left">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                      <span class="material-symbols-outlined icon-filled">task_alt</span>
+                    </div>
+                    <div class="min-w-0">
+                      <p id="fileName" class="text-sm font-semibold truncate"></p>
+                      <p id="fileSize" class="text-xs text-map-muted"></p>
+                    </div>
+                  </div>
+                  <button id="clearFileBtn" type="button"
+                    class="shrink-0 w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/5 text-map-muted">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Year & Title -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-1">
+                <label for="yearInput" class="block text-xs font-medium mb-1.5 text-map-muted">Year</label>
+                <input id="yearInput" type="number" min="2005" max="2100" value="{{ default_year }}" required
+                  class="w-full h-12 px-4 rounded-2xl bg-map-bg border border-map-border focus:border-2 focus:border-map-primary outline-none text-sm font-semibold transition-all" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="titleInput" class="block text-xs font-medium mb-1.5 text-map-muted">Map Title (optional)</label>
+                <input id="titleInput" type="text" maxlength="60" placeholder="My Travel Timeline {{ default_year }}"
+                  class="w-full h-12 px-4 rounded-2xl bg-map-bg border border-map-border focus:border-2 focus:border-map-primary outline-none text-sm transition-all" />
+              </div>
+            </div>
+
+            <!-- Extra Place Pins -->
+            <div>
+              <label class="block text-xs font-medium mb-1.5 text-map-muted">
+                Pin Extra Places <span class="opacity-75">(optional: Name,lat,lon)</span>
+              </label>
+              <div class="flex gap-2">
+                <input id="labelInput" type="text" placeholder="e.g. Phagwara,31.224,75.770"
+                  class="flex-1 h-11 px-4 rounded-2xl bg-map-bg border border-map-border focus:border-2 focus:border-map-primary outline-none text-sm transition-all" />
+                <button id="addLabelBtn" type="button"
+                  class="md-btn h-11 px-4 rounded-2xl bg-map-tonal hover:bg-map-border/60 text-map-ink font-medium text-sm inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px] text-map-primary">push_pin</span>
+                  Pin
+                </button>
+              </div>
+              <div id="labelChips" class="flex flex-wrap gap-2 mt-2.5"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="submitBtn" type="submit"
+              class="md-btn w-full py-3.5 px-6 rounded-full bg-map-primary hover:bg-map-primary-hover text-white font-semibold text-sm shadow-lift inline-flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined icon-filled text-[20px]">flight_takeoff</span>
+              <span>Render 28s Travel Video</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- How to Export Google Timeline Card (Android & iOS) -->
+        <section class="bg-map-card rounded-[28px] p-6 shadow-card border border-map-border">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-map-accent-soft text-map-accent flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">help</span>
+              </div>
+              <div>
+                <h3 class="font-serif text-base font-bold">How to Export Timeline.json</h3>
+                <p class="text-xs text-map-muted">From Google Maps on your phone</p>
+              </div>
+            </div>
+
+            <div class="inline-flex p-1 rounded-full bg-map-bg border border-map-border text-xs font-semibold">
+              <button id="tabAndroid" type="button" class="px-3 py-1.5 rounded-full bg-map-primary text-white transition-all inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">android</span>
+                Android
+              </button>
+              <button id="tabIos" type="button" class="px-3 py-1.5 rounded-full text-map-muted transition-all inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">phone_iphone</span>
+                iOS
+              </button>
+            </div>
+          </div>
+
+          <ol id="guideAndroid" class="space-y-2.5 text-xs sm:text-[13px] text-map-ink/85">
+            <li class="flex gap-2.5 items-start">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-map-primary-soft text-map-primary font-bold text-[11px] flex items-center justify-center mt-0.5">1</span>
+              <span>Open phone <strong>Settings</strong> → <strong>Location</strong> → <strong>Location services</strong> → <strong>Timeline</strong> (or in <strong>Google Maps</strong>, tap your profile photo → <strong>Your Timeline</strong> → <strong>⋮</strong> → <strong>Location &amp; privacy settings</strong>).</span>
+            </li>
+            <li class="flex gap-2.5 items-start">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-map-primary-soft text-map-primary font-bold text-[11px] flex items-center justify-center mt-0.5">2</span>
+              <span>Tap <strong>Export Timeline data</strong> and confirm with your screen lock.</span>
+            </li>
+            <li class="flex gap-2.5 items-start">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-map-primary-soft text-map-primary font-bold text-[11px] flex items-center justify-center mt-0.5">3</span>
+              <span>Save <code class="px-1.5 py-0.5 rounded bg-map-bg border border-map-border font-mono text-[11px]">Timeline.json</code> and upload it above!</span>
+            </li>
+          </ol>
+
+          <ol id="guideIos" class="hidden space-y-2.5 text-xs sm:text-[13px] text-map-ink/85">
+            <li class="flex gap-2.5 items-start">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-map-primary-soft text-map-primary font-bold text-[11px] flex items-center justify-center mt-0.5">1</span>
+              <span>Open the <strong>Google Maps</strong> app on your iPhone/iPad and tap your <strong>profile picture</strong> (top right).</span>
+            </li>
+            <li class="flex gap-2.5 items-start">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-map-primary-soft text-map-primary font-bold text-[11px] flex items-center justify-center mt-0.5">2</span>
+              <span>Tap <strong>Your Timeline</strong> → tap <strong>⋯</strong> (top right) → <strong>Location &amp; privacy settings</strong>.</span>
+            </li>
+            <li class="flex gap-2.5 items-start">
+              <span class="w-5 h-5 shrink-0 rounded-full bg-map-primary-soft text-map-primary font-bold text-[11px] flex items-center justify-center mt-0.5">3</span>
+              <span>Tap <strong>Export Timeline data</strong> → <strong>Save to Files</strong> as <code class="px-1.5 py-0.5 rounded bg-map-bg border border-map-border font-mono text-[11px]">Timeline.json</code>, then upload it above!</span>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- Right Column: Video Stage + Render Queue -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Video Preview Stage -->
+        <section class="bg-map-card rounded-[28px] p-6 sm:p-7 shadow-card border border-map-border">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-map-primary">Step 2 · Preview &amp; Save</span>
+              <h3 id="previewTitle" class="font-serif text-xl font-bold mt-0.5">Your Travel Reel</h3>
+            </div>
+            <div id="previewActions" class="hidden items-center gap-2">
+              <a id="downloadBtn" href="#" download="travel.mp4"
+                class="md-btn h-10 px-4 rounded-full bg-map-primary hover:bg-map-primary-hover text-white text-sm font-medium inline-flex items-center gap-2 shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">download</span>
+                Download MP4
+              </a>
+            </div>
+          </div>
+
+          <div id="previewEmpty" class="rounded-3xl bg-map-bg border border-dashed border-map-border p-8 text-center">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-map-primary-soft text-map-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[32px]">travel_explore</span>
+            </div>
+            <p class="font-serif font-bold text-lg">Your 28-second 1080×1920 video will appear here</p>
+            <p class="text-sm text-map-muted mt-1.5 max-w-md mx-auto">
+              Watch your trips animate over terrain relief, rivers, lakes, and city labels — ready to share on Reels or Stories.
+            </p>
+          </div>
+
+          <div id="previewPlayerWrap" class="hidden flex-col items-center">
+            <div class="w-full max-w-[300px] aspect-[9/16] rounded-3xl overflow-hidden bg-black shadow-lift ring-4 ring-map-tonal">
+              <video id="videoPlayer" controls playsinline class="w-full h-full object-contain"></video>
+            </div>
+            <div id="previewStats" class="flex flex-wrap justify-center gap-2 mt-4"></div>
+          </div>
+        </section>
+
+        <!-- Render Queue -->
+        <section class="bg-map-card rounded-[28px] p-6 sm:p-7 shadow-card border border-map-border">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-map-primary">layers</span>
+              <h3 class="font-serif text-lg font-bold">Render Queue</h3>
+              <span id="queueCount" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-map-bg border border-map-border text-map-muted">0</span>
+            </div>
+            <button id="refreshQueueBtn" type="button"
+              class="md-btn h-9 px-3 rounded-full text-xs font-medium hover:bg-map-bg inline-flex items-center gap-1.5 text-map-muted">
+              <span class="material-symbols-outlined text-[16px]">refresh</span>
+              Refresh
+            </button>
+          </div>
+
+          <div id="queueList" class="space-y-3">
+            <p class="text-sm text-map-muted py-4 text-center">No active renders yet. Upload a Timeline.json to get started!</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-map-border bg-white/80 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-map-muted">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[15px] text-map-primary">public</span>
+        Travel Map Studio · Natural Earth &amp; NASA Blue Marble
+      </span>
+      <span>
+        Made with <span class="text-rose-500" aria-label="love">❤️</span> by
+        <a href="https://github.com/shashankpandey04" target="_blank" rel="noopener noreferrer"
+           class="font-semibold text-map-primary hover:underline inline-flex items-center gap-1">
+          shashankpandey04
+          <span class="material-symbols-outlined text-[13px]">open_in_new</span>
+        </a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Snackbar -->
+  <div id="snackbar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 px-5 py-3 rounded-2xl bg-map-ink text-white text-sm font-medium shadow-lift max-w-md">
+    <span id="snackbarIcon" class="material-symbols-outlined text-[20px]">info</span>
+    <span id="snackbarText"></span>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const API_BASE = {{ api_base | default('') | tojson }};
+    const apiUrl = (path) => `${API_BASE}${path}`;
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const FIXED_DURATION = 28;
+
+    const clientId = (() => {
+      let id = localStorage.getItem('travel_client_id');
+      if (!id) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+        localStorage.setItem('travel_client_id', id);
+      }
+      return id;
+    })();
+    const clientHeaders = () => ({ 'X-Client-Id': clientId });
+
+    let selectedFile = null;
+    let extraLabels = [];
+    let activePreviewJobId = null;
+    let snackTimer = null;
+
+    // Android / iOS Export Guide Tabs
+    const activeTabCls = ['bg-map-primary', 'text-white'];
+    const inactiveTabCls = ['text-map-muted'];
+    $('tabAndroid').addEventListener('click', () => {
+      $('guideAndroid').classList.remove('hidden');
+      $('guideIos').classList.add('hidden');
+      $('tabAndroid').classList.add(...activeTabCls);
+      $('tabAndroid').classList.remove(...inactiveTabCls);
+      $('tabIos').classList.remove(...activeTabCls);
+      $('tabIos').classList.add(...inactiveTabCls);
+    });
+    $('tabIos').addEventListener('click', () => {
+      $('guideIos').classList.remove('hidden');
+      $('guideAndroid').classList.add('hidden');
+      $('tabIos').classList.add(...activeTabCls);
+      $('tabIos').classList.remove(...inactiveTabCls);
+      $('tabAndroid').classList.remove(...activeTabCls);
+      $('tabAndroid').classList.add(...inactiveTabCls);
+    });
+
+    // Snackbar
+    function showSnackbar(text, icon = 'info') {
+      $('snackbarText').textContent = text;
+      $('snackbarIcon').textContent = icon;
+      $('snackbar').classList.remove('hidden');
+      $('snackbar').classList.add('flex');
+      clearTimeout(snackTimer);
+      snackTimer = setTimeout(() => {
+        $('snackbar').classList.add('hidden');
+        $('snackbar').classList.remove('flex');
+      }, 4000);
+    }
+
+    // File Dropzone
+    function setFile(file) {
+      if (!file) {
+        selectedFile = null;
+        $('fileInput').value = '';
+        $('dropEmpty').classList.remove('hidden');
+        $('dropSelected').classList.add('hidden');
+        $('dropSelected').classList.remove('flex');
+        return;
+      }
+      selectedFile = file;
+      $('fileName').textContent = file.name;
+      $('fileSize').textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+      $('dropEmpty').classList.add('hidden');
+      $('dropSelected').classList.remove('hidden');
+      $('dropSelected').classList.add('flex');
+    }
+
+    $('dropzone').addEventListener('click', (e) => {
+      if (e.target.closest('#clearFileBtn')) return;
+      $('fileInput').click();
+    });
+    $('clearFileBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setFile(null);
+    });
+    $('fileInput').addEventListener('change', () => {
+      if ($('fileInput').files[0]) setFile($('fileInput').files[0]);
+    });
+    $('dropzone').addEventListener('dragover', (e) => {
+      e.preventDefault();
+      $('dropzone').classList.add('border-map-primary');
+    });
+    $('dropzone').addEventListener('dragleave', () => {
+      $('dropzone').classList.remove('border-map-primary');
+    });
+    $('dropzone').addEventListener('drop', (e) => {
+      e.preventDefault();
+      $('dropzone').classList.remove('border-map-primary');
+      if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+    });
+
+    // Extra Place Label Chips
+    function renderLabelChips() {
+      const container = $('labelChips');
+      container.innerHTML = '';
+      extraLabels.forEach((lbl, idx) => {
+        const chip = document.createElement('span');
+        chip.className = 'inline-flex items-center gap-1.5 pl-3 pr-2 py-1 rounded-full text-xs font-medium bg-map-bg border border-map-border';
+        chip.innerHTML = `
+          <span class="material-symbols-outlined text-[14px] text-map-primary">location_on</span>
+          <span></span>
+          <button type="button" class="w-4 h-4 rounded-full hover:bg-black/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[13px]">close</span>
+          </button>`;
+        chip.querySelector('span:nth-child(2)').textContent = lbl;
+        chip.querySelector('button').addEventListener('click', () => {
+          extraLabels.splice(idx, 1);
+          renderLabelChips();
+        });
+        container.appendChild(chip);
+      });
+    }
+
+    function addLabelFromInput() {
+      const val = $('labelInput').value.trim();
+      if (!val) return;
+      const parts = val.split(',');
+      if (parts.length < 3 || isNaN(parseFloat(parts[parts.length - 1])) || isNaN(parseFloat(parts[parts.length - 2]))) {
+        showSnackbar('Use format: Name,lat,lon (e.g. Tokyo,35.676,139.650)', 'warning');
+        return;
+      }
+      extraLabels.push(val);
+      $('labelInput').value = '';
+      renderLabelChips();
+    }
+
+    $('addLabelBtn').addEventListener('click', addLabelFromInput);
+    $('labelInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addLabelFromInput();
+      }
+    });
+
+    // Submit Render Job (Fixed 28s)
+    $('renderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedFile) {
+        showSnackbar('Please select a Timeline.json file first.', 'warning');
+        return;
+      }
+      if ($('labelInput').value.trim()) {
+        addLabelFromInput();
+      }
+
+      const fd = new FormData();
+      fd.append('file', selectedFile);
+      fd.append('year', $('yearInput').value);
+      fd.append('title', $('titleInput').value.trim());
+      fd.append('seconds', String(FIXED_DURATION));
+      fd.append('labels', JSON.stringify(extraLabels));
+
+      $('submitBtn').disabled = true;
+      try {
+        const res = await fetch(apiUrl('/api/jobs'), { method: 'POST', headers: clientHeaders(), body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          showSnackbar(data.detail || 'Failed to queue render job.', 'error');
+          return;
+        }
+        showSnackbar(`Render ${data.job_id} queued!`, 'check_circle');
+        await refreshJobs(data.job_id);
+      } catch (err) {
+        showSnackbar('Network error submitting job.', 'error');
+      } finally {
+        $('submitBtn').disabled = false;
+      }
+    });
+
+    // Preview Completed Job
+    function loadPreview(job) {
+      activePreviewJobId = job.job_id;
+      $('previewTitle').textContent = job.title || `My Travel Timeline ${job.year}`;
+      $('previewEmpty').classList.add('hidden');
+      $('previewPlayerWrap').classList.remove('hidden');
+      $('previewPlayerWrap').classList.add('flex');
+      $('previewActions').classList.remove('hidden');
+      $('previewActions').classList.add('flex');
+
+      const videoUrl = `${apiUrl(job.video_url)}?t=${job.finished_at || Date.now()}`;
+      if ($('videoPlayer').getAttribute('src') !== videoUrl) {
+        $('videoPlayer').src = videoUrl;
+      }
+      $('downloadBtn').href = apiUrl(job.video_url);
+      $('downloadBtn').download = `travel_${job.year}_${job.job_id.slice(0, 6)}.mp4`;
+
+      const statsEl = $('previewStats');
+      statsEl.innerHTML = '';
+      const chips = [
+        { icon: 'calendar_today', label: `${job.year}` },
+        { icon: 'timer', label: `${job.seconds}s` },
+      ];
+      if (job.stats) {
+        chips.push({ icon: 'flight_takeoff', label: `${job.stats.trips} trips` });
+        chips.push({ icon: 'route', label: `${Number(job.stats.total_km).toLocaleString()} km` });
+      }
+      chips.forEach((c) => {
+        const s = document.createElement('span');
+        s.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-map-bg border border-map-border';
+        s.innerHTML = `<span class="material-symbols-outlined text-[15px] text-map-primary">${c.icon}</span>${c.label}`;
+        statsEl.appendChild(s);
+      });
+    }
+
+    function statusBadge(status) {
+      const map = {
+        queued: 'bg-amber-100 text-amber-800',
+        running: 'bg-teal-100 text-teal-800',
+        completed: 'bg-emerald-100 text-emerald-800',
+        failed: 'bg-rose-100 text-rose-800',
+      };
+      return map[status] || 'bg-gray-100 text-gray-800';
+    }
+
+    async function deleteJob(jobId) {
+      try {
+        await fetch(apiUrl(`/api/jobs/${jobId}`), { method: 'DELETE', headers: clientHeaders() });
+        if (activePreviewJobId === jobId) {
+          activePreviewJobId = null;
+          $('previewEmpty').classList.remove('hidden');
+          $('previewPlayerWrap').classList.add('hidden');
+          $('previewActions').classList.add('hidden');
+          $('previewTitle').textContent = 'Your Travel Reel';
+        }
+        await refreshJobs();
+      } catch (_) {}
+    }
+
+    async function refreshHealth() {
+      try {
+        const res = await fetch(apiUrl('/api/health'));
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        $('healthDot').className = 'w-2 h-2 rounded-full bg-emerald-500';
+        $('healthText').textContent = `Online · ${data.active_jobs}/${data.max_concurrency} active`;
+      } catch (_) {
+        $('healthDot').className = 'w-2 h-2 rounded-full bg-rose-500';
+        $('healthText').textContent = 'Backend offline';
+      }
+    }
+
+    async function refreshJobs(autoSelectCompletedId = null) {
+      try {
+        const res = await fetch(apiUrl('/api/jobs'), { headers: clientHeaders() });
+        if (!res.ok) return;
+        const { jobs } = await res.json();
+        $('queueCount').textContent = jobs.length;
+
+        const list = $('queueList');
+        if (!jobs.length) {
+          list.innerHTML = '<p class="text-sm text-map-muted py-4 text-center">No active renders yet. Upload a Timeline.json to get started!</p>';
+          return;
+        }
+
+        list.innerHTML = '';
+        jobs.forEach((job) => {
+          if (job.status === 'completed' && (!activePreviewJobId || activePreviewJobId === autoSelectCompletedId)) {
+            loadPreview(job);
+          }
+
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl p-4 bg-map-bg border border-map-border transition-all';
+
+          const isActive = job.status === 'queued' || job.status === 'running';
+          const isIndeterminate = isActive && job.progress < 10;
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-semibold text-sm truncate">${esc(job.title || `Travel ${job.year}`)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase ${statusBadge(job.status)}">${esc(job.status)}</span>
+                </div>
+                <p class="text-xs text-map-muted mt-1 truncate">${esc(job.filename)} · ${esc(job.year)} · ${esc(job.seconds)}s</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${job.status === 'completed' ? `
+                  <button data-preview="${job.job_id}" type="button" class="md-btn h-8 px-3 rounded-full bg-map-primary-soft text-map-primary text-xs font-medium inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[15px]">play_arrow</span>Watch
+                  </button>
+                  <a href="${apiUrl(job.video_url)}" download="travel_${job.year}_${job.job_id.slice(0, 6)}.mp4" class="md-btn w-8 h-8 rounded-full hover:bg-black/5 inline-flex items-center justify-center" title="Download MP4">
+                    <span class="material-symbols-outlined text-[18px]">download</span>
+                  </a>` : ''}
+                ${!isActive ? `
+                  <button data-delete="${job.job_id}" type="button" class="md-btn w-8 h-8 rounded-full hover:bg-black/5 inline-flex items-center justify-center text-map-muted" title="Remove">
+                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                  </button>` : ''}
+              </div>
+            </div>
+            <div class="mt-3">
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-map-muted truncate">${esc(job.message || '')}</span>
+                <span class="font-medium ml-2">${job.progress}%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+                ${isIndeterminate
+                  ? '<div class="h-full rounded-full bg-map-primary animate-indeterminate"></div>'
+                  : `<div class="h-full rounded-full transition-all duration-300 ${job.status === 'failed' ? 'bg-rose-500' : job.status === 'completed' ? 'bg-emerald-600' : 'bg-map-primary'}" style="width: ${job.progress}%"></div>`}
+              </div>
+            </div>
+          `;
+
+          const previewBtn = card.querySelector(`[data-preview="${job.job_id}"]`);
+          if (previewBtn) previewBtn.addEventListener('click', () => loadPreview(job));
+          const delBtn = card.querySelector(`[data-delete="${job.job_id}"]`);
+          if (delBtn) delBtn.addEventListener('click', () => deleteJob(job.job_id));
+
+          list.appendChild(card);
+        });
+      } catch (_) {}
+    }
+
+    $('refreshQueueBtn').addEventListener('click', () => {
+      refreshHealth();
+      refreshJobs();
+    });
+
+    // Poll health & jobs
+    refreshHealth();
+    refreshJobs();
+    setInterval(() => {
+      refreshHealth();
+      refreshJobs();
+    }, 1500);
+  </script>
+</body>
+</html>

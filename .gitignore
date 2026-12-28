@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+
+# User data & generated media
+Timeline.json
+*.mp4
+.travel_timeline/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
