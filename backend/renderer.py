@@ -135,17 +135,30 @@ def units(lat, lon):
     return np.asarray(lon, float), -np.degrees(np.log(np.tan(np.pi / 4 + np.radians(lat) / 2)))
 
 
+def _extract_point(val):
+    if isinstance(val, dict):
+        val = val.get("latLng", "")
+    return point(str(val))
+
+
 def load(path, year):
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
-    if not isinstance(data, dict) or "semanticSegments" not in data:
-        raise ValueError("This needs a Timeline.json that contains 'semanticSegments'.")
-    segs = [s for s in data["semanticSegments"] if s.get("startTime", "").startswith(str(year))]
+    if isinstance(data, list):
+        raw_segs = data
+    elif isinstance(data, dict) and "semanticSegments" in data:
+        raw_segs = data["semanticSegments"]
+    else:
+        raise ValueError("This needs a Timeline.json exported from Google Maps (Android or iOS).")
+    segs = [s for s in raw_segs if isinstance(s, dict) and s.get("startTime", "").startswith(str(year))]
     acts, pts = [], []
     for s in segs:
         a = s.get("activity")
         if a and a.get("start") and a.get("end"):
-            p, q = point(a["start"]["latLng"]), point(a["end"]["latLng"])
+            p, q = _extract_point(a["start"]), _extract_point(a["end"])
+            raw_dist = a.get("distanceMeters")
+            km = float(raw_dist) / 1000 if raw_dist is not None else km_between(p, q)
+            raw_type = (a.get("topCandidate", {}).get("type") or "").upper().replace(" ", "_")
             acts.append(
                 dict(
                     t0=stamp(s["startTime"]),
@@ -153,11 +166,19 @@ def load(path, year):
                     iso=s["startTime"][:10],
                     a=p,
                     b=q,
-                    km=a.get("distanceMeters", km_between(p, q) * 1000) / 1000,
-                    type=a.get("topCandidate", {}).get("type"),
+                    km=km,
+                    type=raw_type,
                 )
             )
-        pts += [(stamp(p["time"]), point(p["point"])) for p in s.get("timelinePath", [])]
+        t_start = stamp(s["startTime"]) if s.get("timelinePath") else None
+        for p in s.get("timelinePath", []):
+            if "time" in p:
+                pt_time = stamp(p["time"])
+            elif "durationMinutesOffsetFromStartTime" in p and t_start is not None:
+                pt_time = t_start + float(p["durationMinutesOffsetFromStartTime"]) * 60.0
+            else:
+                continue
+            pts.append((pt_time, _extract_point(p["point"])))
     if not acts:
         raise ValueError(f"No journeys found for {year}.")
     acts.sort(key=lambda x: x["t0"])
