@@ -17,7 +17,10 @@ from fastapi import FastAPI, File, Form, Header, HTTPException, Query, UploadFil
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
-from backend.renderer import CACHE, parse_label, render
+try:
+    from backend.renderer import CACHE, parse_label, render
+except ImportError:
+    from renderer import CACHE, parse_label, render
 
 JOBS_DIR = CACHE / "jobs"
 MAX_CONCURRENCY = max(1, int(os.getenv("RENDER_CONCURRENCY", "4")))

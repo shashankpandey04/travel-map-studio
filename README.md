@@ -44,6 +44,5 @@ docker compose up --build -d
 | Backend | `MAX_UPLOAD_MB` | `250` | Max `Timeline.json` upload size |
 | Backend | `JOB_TTL_SECONDS` | `3600` | Auto-delete finished jobs after N seconds |
 | Frontend | `PORT` | `5000` | Listen port |
-| Frontend | `BACKEND_URL` | `http://127.0.0.1:8000` | FastAPI backend URL (for server-side proxy) |
-| Frontend | `PUBLIC_BACKEND_URL` | *(empty)* | Optional public FastAPI URL so the browser calls the backend directly (avoids proxy timeouts on separate cloud services) |
+| Frontend | `BACKEND_URL` | `http://127.0.0.1:8000` | FastAPI backend URL (loaded from `.env` via `python-dotenv`) |
 | Frontend | `MAX_UPLOAD_MB` | `250` | Max upload size forwarded by Flask |

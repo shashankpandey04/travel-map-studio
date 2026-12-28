@@ -389,8 +389,7 @@
 
   <script>
     const $ = (id) => document.getElementById(id);
-    const API_BASE = {{ api_base | default('') | tojson }};
-    const apiUrl = (path) => `${API_BASE}${path}`;
+    const apiUrl = (path) => path;
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const FIXED_DURATION = 28;
 

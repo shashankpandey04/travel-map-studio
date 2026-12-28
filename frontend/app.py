@@ -3,11 +3,13 @@ import os
 from datetime import datetime
 
 import requests
+from dotenv import load_dotenv
 from flask import Flask, Response, jsonify, render_template, request, stream_with_context
+
+load_dotenv()
 
 _raw_backend = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").strip().rstrip("/")
 BACKEND_URL = _raw_backend if _raw_backend.startswith(("http://", "https://")) else f"http://{_raw_backend}"
-PUBLIC_BACKEND_URL = os.getenv("PUBLIC_BACKEND_URL", "").strip().rstrip("/")
 MAX_UPLOAD_MB = max(1, int(os.getenv("MAX_UPLOAD_MB", "250")))
 
 app = Flask(__name__)
@@ -25,11 +27,7 @@ def _client_headers() -> dict[str, str]:
 
 @app.get("/")
 def index():
-    return render_template(
-        "index.html",
-        default_year=datetime.now().year,
-        api_base=PUBLIC_BACKEND_URL,
-    )
+    return render_template("index.html", default_year=datetime.now().year)
 
 
 @app.get("/healthz")
